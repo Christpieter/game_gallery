@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0f14">
+  <title>JCM GAMES — Game Gallery</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #161922;
+      --surface-hover: #1c202c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #f5f6f8;
+      --muted: #8e95a5;
+      --dim: #636a7a;
+      --accent: #d94f6e;
+      --accent-hover: #e55e7d;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 38px;
+      width: 240px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, width 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--dim);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .pill-btn.primary {
+      height: 42px;
+      padding: 0 22px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0d0f14;
+      font-weight: 700;
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 32px 0 72px;
+    }
+
+    /* Featured Spotlight Slider */
+    .spotlight-wrap {
+      position: relative;
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spotlight-viewport {
+      overflow: hidden;
+    }
+
+    .spotlight-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .spotlight-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .spotlight-cover {
+      position: relative;
+      aspect-ratio: 16 / 9.6;
+      border-radius: 14px;
+      background: #141720;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+    }
+
+    .spotlight-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      transform: scale(1.02);
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-cover:hover img {
+      transform: scale(1.045);
+    }
+
+    .spotlight-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .spotlight-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .spotlight-kicker span {
+      color: var(--dim);
+      font-weight: 600;
+    }
+
+    .spotlight-info h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .spotlight-info p {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .spotlight-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spotlight-controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-dot {
+      width: 18px;
+      height: 3px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 34px;
+      background: var(--accent);
+    }
+
+    .slider-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .slider-arrow:hover {
+      background: var(--surface);
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .slider-arrow svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Gallery Header & Filter Bar */
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .gallery-title h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gallery-count {
+      font-size: 13px;
+      color: var(--dim);
+      font-weight: 500;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      height: 35px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border-hover);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0d0f14;
+      font-weight: 700;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 22px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      background: #141720;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .game-card:hover .card-cover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .game-card:hover .card-cover img {
+      transform: scale(1.03);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0 2px;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-meta h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translate(-4px, 2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .game-card:hover .card-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .card-genre {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .game-card:hover .card-genre {
+      color: var(--accent);
+    }
+
+    .card-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .game-card.hidden {
+      display: none;
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 56px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--dim);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .spotlight-slide {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+      .search-box {
+        width: 165px;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        JCM GAMES
+      </a>
+      <div class="nav-right">
+        <label class="search-box" aria-label="Cari game">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Cari game..." autocomplete="off">
+        </label>
+        <button type="button" class="pill-btn" id="randomBtn">Main Acak</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Featured Spotlight Slider -->
+      <section class="spotlight-wrap" id="spotlightSlider" aria-label="Game pilihan">
+        <div class="spotlight-viewport">
+          <div class="spotlight-track" id="spotlightTrack">
+            <div class="spotlight-slide">
+              <a href="JCM_5/index.php" class="spotlight-cover">
+                <img src="thumbnails/jcm_5.png" alt="Preview Game AI Vision">
+              </a>
+              <div class="spotlight-info">
+                <div class="spotlight-kicker">AI Vision <span>01 / 05</span></div>
+                <h1>Game AI Vision</h1>
+                <p>Tantangan deteksi objek secara real-time langsung dari kamera browser menggunakan model TensorFlow. Temukan target secepat mungkin untuk meraih skor tertinggi.</p>
+                <div class="spotlight-actions">
+                  <a href="JCM_5/index.php" class="pill-btn primary">Mainkan Sekarang &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-slide">
+              <a href="JCM_6/catur.html" class="spotlight-cover">
+                <img src="thumbnails/jcm_6.png" alt="Preview Catur">
+              </a>
+              <div class="spotlight-info">
+                <div class="spotlight-kicker">Strategi <span>02 / 05</span></div>
+                <h1>Catur Klasik</h1>
+                <p>Uji strategi di atas papan catur interaktif lengkap dengan validasi langkah legal, sorotan bidak, dan fitur promosi pion langsung di browser.</p>
+                <div class="spotlight-actions">
+                  <a href="JCM_6/catur.html" class="pill-btn primary">Mainkan Sekarang &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-slide">
+              <a href="JCM_8/index.php" class="spotlight-cover">
+                <img src="thumbnails/jcm_8.png" alt="Preview Snake Neon">
+              </a>
+              <div class="spotlight-info">
+                <div class="spotlight-kicker">Arcade <span>03 / 05</span></div>
+                <h1>Snake Neon</h1>
+                <p>Permainan ular klasik dengan sentuhan visual neon modern, kontrol responsif, dan papan skor untuk memecahkan rekor terbaikmu.</p>
+                <div class="spotlight-actions">
+                  <a href="JCM_8/index.php" class="pill-btn primary">Mainkan Sekarang &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-slide">
+              <a href="JCM_9/index.html" class="spotlight-cover">
+                <img src="thumbnails/jcm_9.png" alt="Preview Teka-Teki Silang">
+              </a>
+              <div class="spotlight-info">
+                <div class="spotlight-kicker">Puzzle <span>04 / 05</span></div>
+                <h1>Teka-Teki Silang</h1>
+                <p>Asah wawasan dan kosakata lewat papan teka-teki silang berukuran besar yang nyaman diisi langsung melalui keyboard browser.</p>
+                <div class="spotlight-actions">
+                  <a href="JCM_9/index.html" class="pill-btn primary">Mainkan Sekarang &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-slide">
+              <a href="JCM_10/index.html" class="spotlight-cover">
+                <img src="thumbnails/jcm_10.png" alt="Preview Tetris Klasik">
+              </a>
+              <div class="spotlight-info">
+                <div class="spotlight-kicker">Arcade <span>05 / 05</span></div>
+                <h1>Tetris Klasik</h1>
+                <p>Susun balok yang jatuh dengan presisi, bersihkan baris sebanyak mungkin, dan bertahan saat kecepatan terus meningkat di tiap level.</p>
+                <div class="spotlight-actions">
+                  <a href="JCM_10/index.html" class="pill-btn primary">Mainkan Sekarang &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-controls" aria-label="Kontrol slider">
+          <div class="slider-dots" id="sliderDots"></div>
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow" id="prevSlide" aria-label="Slide sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="slider-arrow" id="nextSlide" aria-label="Slide berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Header & Filter -->
+      <div class="gallery-header" id="galeri">
+        <div class="gallery-title">
+          <h2>Galeri Game</h2>
+          <span class="gallery-count" id="galleryCount">5 game tersedia</span>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter genre game">
+          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+          <button type="button" class="filter-pill" data-filter="arcade">Arcade</button>
+          <button type="button" class="filter-pill" data-filter="puzzle">Puzzle</button>
+          <button type="button" class="filter-pill" data-filter="strategi">Strategi</button>
+          <button type="button" class="filter-pill" data-filter="ai">AI Vision</button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <section class="gallery-grid" id="gameGrid" aria-label="Daftar galeri game">
+        <a class="game-card" data-genre="ai" data-name="game ai vision multitarget tensorflow kamera deteksi objek" href="JCM_5/index.php">
+          <div class="card-cover">
+            <img src="thumbnails/jcm_5.png" alt="Thumbnail Game AI Vision" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3>Game AI Vision <span class="card-arrow" aria-hidden="true">&#8599;</span></h3>
+              <span class="card-genre">AI Vision</span>
+            </div>
+            <p>Deteksi objek secara real-time dalam tantangan interaktif berbasis kamera.</p>
+          </div>
+        </a>
+
+        <a class="game-card" data-genre="strategi" data-name="catur chess board papan strategi" href="JCM_6/catur.html">
+          <div class="card-cover">
+            <img src="thumbnails/jcm_6.png" alt="Thumbnail Catur" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3>Catur <span class="card-arrow" aria-hidden="true">&#8599;</span></h3>
+              <span class="card-genre">Strategi</span>
+            </div>
+            <p>Papan catur klasik interaktif lengkap dengan validasi langkah dan promosi bidak.</p>
+          </div>
+        </a>
+
+        <a class="game-card" data-genre="arcade" data-name="snake neon arcade ular skor" href="JCM_8/index.php">
+          <div class="card-cover">
+            <img src="thumbnails/jcm_8.png" alt="Thumbnail Snake Neon" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3>Snake Neon <span class="card-arrow" aria-hidden="true">&#8599;</span></h3>
+              <span class="card-genre">Arcade</span>
+            </div>
+            <p>Permainan ular bergaya arcade dengan visual neon dan pencatatan papan skor.</p>
+          </div>
+        </a>
+
+        <a class="game-card" data-genre="puzzle" data-name="teka teki silang tts crossword kata puzzle" href="JCM_9/index.html">
+          <div class="card-cover">
+            <img src="thumbnails/jcm_9.png" alt="Thumbnail Teka-Teki Silang" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3>Teka-Teki Silang <span class="card-arrow" aria-hidden="true">&#8599;</span></h3>
+              <span class="card-genre">Puzzle</span>
+            </div>
+            <p>Asah kosakata dengan mengisi papan teka-teki silang berukuran besar di browser.</p>
+          </div>
+        </a>
+
+        <a class="game-card" data-genre="arcade" data-name="tetris puzzle classic balok arcade" href="JCM_10/index.html">
+          <div class="card-cover">
+            <img src="thumbnails/jcm_10.png" alt="Thumbnail Tetris Klasik" loading="lazy">
+          </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3>Tetris Klasik <span class="card-arrow" aria-hidden="true">&#8599;</span></h3>
+              <span class="card-genre">Arcade</span>
+            </div>
+            <p>Susun balok yang jatuh, cetak skor tertinggi, dan tingkatkan level permainan.</p>
+          </div>
+        </a>
+
+        <div class="empty-state" id="emptyState">
+          Tidak ada game yang cocok dengan pencarian atau filter saat ini.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>JCM GAMES</span>
+      <span>Web Game Gallery</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = [...document.querySelectorAll('.filter-pill')];
+    const cards = [...document.querySelectorAll('.game-card')];
+    const emptyState = document.getElementById('emptyState');
+    const galleryCount = document.getElementById('galleryCount');
+    const randomBtn = document.getElementById('randomBtn');
+    let activeFilter = 'all';
+
+    function updateGallery() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesFilter = activeFilter === 'all' || card.dataset.genre === activeFilter;
+        const matchesSearch = !query ||
+          card.dataset.name.includes(query) ||
+          card.textContent.toLowerCase().includes(query);
+        const show = matchesFilter && matchesSearch;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      emptyState.style.display = visible ? 'none' : 'block';
+      galleryCount.textContent = `${visible} game tersedia`;
+    }
+
+    searchInput.addEventListener('input', updateGallery);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        updateGallery();
+      });
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const visibleCards = cards.filter(c => !c.classList.contains('hidden'));
+      const pool = visibleCards.length ? visibleCards : cards;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) window.location.href = pick.getAttribute('href');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.blur();
+        updateGallery();
+      }
+    });
+
+    // Spotlight Auto-Sliding Banner
+    const spotlightSlider = document.getElementById('spotlightSlider');
+    const spotlightTrack = document.getElementById('spotlightTrack');
+    const slides = [...document.querySelectorAll('.spotlight-slide')];
+    const sliderDotsContainer = document.getElementById('sliderDots');
+    const prevSlideBtn = document.getElementById('prevSlide');
+    const nextSlideBtn = document.getElementById('nextSlide');
+
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    const dots = slides.map((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        restartAutoSlide();
+      });
+      sliderDotsContainer.appendChild(dot);
+      return dot;
+    });
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      spotlightTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    }
+
+    function stopAutoSlide() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    function restartAutoSlide() {
+      startAutoSlide();
+    }
+
+    prevSlideBtn.addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      restartAutoSlide();
+    });
+
+    nextSlideBtn.addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      restartAutoSlide();
+    });
+
+    spotlightSlider.addEventListener('mouseenter', stopAutoSlide);
+    spotlightSlider.addEventListener('mouseleave', startAutoSlide);
+
+    startAutoSlide();
+  </script>
+</body>
+</html>
